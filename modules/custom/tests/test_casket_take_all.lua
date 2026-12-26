@@ -20,7 +20,11 @@ local item = setmetatable({ POTION = 4112, HI_POTION = 4116, X_POTION = 4120, HA
     { __index = function(_, k) return k end })
 xi = { item = item, inv = { TEMP_ITEMS = 3 }, status = { DISAPPEAR = 2 }, objType = { PC = 1 },
     animationString = { STATUS_DISAPPEAR = 'kesu' }, settings = { main = {} }, msg = { channel = { SYSTEM_3 = 29 } },
-    caskets = { prepareTemporaryDrops = function(npc)
+    caskets = { storeLoot = function(p, id, n)
+        if not (p.auto and p.auto[id]) then return false end
+        p.trove[id] = (p.trove[id] or 0) + n
+        return true
+    end, prepareTemporaryDrops = function(npc)
         if npc.vars['[caskets]LOOT_TYPE'] == 1 and npc:getLocalVar('[caskets]ITEMS_SET') == 0 then
             npc.vars['[caskets]TEMP1'], npc.vars['[caskets]TEMP2'], npc.vars['[caskets]ITEMS_SET'] = 5001, 5002, 1
         end
@@ -28,7 +32,7 @@ xi = { item = item, inv = { TEMP_ITEMS = 3 }, status = { DISAPPEAR = 2 }, objTyp
 utils = { randomEntry = function(t) return t[1] end }
 math.randomFloat = function() return roll end
 math.randomInt = function(a) return a end
-zones = { [172] = { text = { PLAYER_OBTAINS_TEMP_ITEM = 1, PLAYER_OBTAINS_ITEM = 2, ITEM_CANNOT_BE_OBTAINED = 3, ALREADY_POSSESS_TEMP = 4 } } }
+zones = { [172] = { text = { PLAYER_OBTAINS_TEMP_ITEM = 1, PLAYER_OBTAINS_ITEM = 2, ITEM_CANNOT_BE_OBTAINED = 3, ALREADY_POSSESS_TEMP = 4, ITEM_OBTAINED = 5 } } }
 npcUtil = { giveItem = function(p, id) return p:addItem(id, 1) end }
 dofile('modules/custom/lua/casket_tweaks.lua')
 dofile('modules/custom/late/casket_take_all.lua')
@@ -48,7 +52,7 @@ local function chest(vars)
 end
 
 local function person(free)
-    local p = { bag = {}, temps = {}, pool = {}, gil = 0, free = free or 10, far = 2, said = {} }
+    local p = { bag = {}, trove = {}, temps = {}, pool = {}, gil = 0, free = free or 10, far = 2, said = {} }
     p.getLeaderID = function() return 1 end
     p.getZoneID = function() return 172 end
     p.getAlliance = function() return { p } end
@@ -92,6 +96,16 @@ p, n = person(1), chest({ LOOT_TYPE = 2, ITEMS_SET = 1, ITEM1 = 700, ITEM2 = 701
 touch(p, n); p.menu.options[1][2](p)
 check(p.bag[700] == 1 and n.vars['[caskets]ITEM2'] == 701 and not n.gone and p.said[1] == 3, 'what does not fit stays inside')
 check(p.pool[1] == 4112, 'the potion goes to the treasure pool then')
+
+-- (2026-12-26) XITrove's Auto-store drops: what it takes goes there, bulk by the 33, also with a full bag
+p, n = person(0), chest({ LOOT_TYPE = 2, ITEMS_SET = 1, ITEM1 = 900, ITEM2 = 701, POTION = 4116 }); p.auto = { [900] = true, [4116] = true }
+touch(p, n); p.menu.options[1][2](p)
+check(p.trove[900] == 33 and p.bag[900] == nil and n.vars['[caskets]ITEM1'] == 0, 'a stored item, by its amount, with a full bag')
+check(n.vars['[caskets]ITEM2'] == 701 and not n.gone and p.said[1] == 3, 'what auto-store does not take still needs room')
+check(p.trove[4116] == 1 and #p.pool == 0 and p.said[2] == 5, 'the potion as well, and it is said')
+p, n = person(), chest({ LOOT_TYPE = 1 }); p.auto = { [5001] = true, [5002] = true }
+touch(p, n); p.menu.options[1][2](p)
+check(p.temps[5001] and p.temps[5002] and next(p.trove) == nil, 'temporary items never go there')
 
 -- choose, and the refusals
 p, n = person(), chest({ LOOT_TYPE = 2, ITEMS_SET = 1, ITEM1 = 700 })

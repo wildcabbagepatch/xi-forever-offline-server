@@ -4,6 +4,7 @@
 -- A locked casket still has to be opened by its combination. In the areas whose caskets the server makes itself
 -- (custom/lua/extra_caskets.lua) everything already comes out at once.
 -- What you can't take (a full bag, a temporary item you already hold) stays in the casket.
+-- (2026-12-26) What your XITrove's Auto-store drops takes goes there, also with a full bag.
 -----------------------------------
 require('modules/module_utils')
 require('scripts/globals/caskets')
@@ -91,6 +92,9 @@ local function takeAll(player, npc)
                     npc:setLocalVar(key .. slot, 0)
                     announce(player, ID.text.PLAYER_OBTAINS_TEMP_ITEM, itemId)
                 end
+            elseif xi.caskets.storeLoot(player, itemId, BULK[itemId] and 33 or 1) then
+                npc:setLocalVar(key .. slot, 0)
+                announce(player, ID.text.PLAYER_OBTAINS_ITEM, itemId)
             elseif player:getFreeSlotsCount() == 0 then
                 if not full then
                     player:messageSpecial(ID.text.ITEM_CANNOT_BE_OBTAINED, itemId)
