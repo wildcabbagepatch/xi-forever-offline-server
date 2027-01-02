@@ -5,7 +5,7 @@
 -- 15 seconds. Written down: how much of the time the monster was on the tank, what the tank took, its lowest HP.
 --
 -- Measurements for the balance work (see optional_jobs_fights.lua). Run:
--- xi_test --file optional_jobs_tank
+-- see README.md in this folder, then xi_test --file optional_jobs_tank
 -----------------------------------
 local M = require('modules/custom/tests/lib_optional_fight')
 local F = M.F
@@ -56,7 +56,7 @@ local SETS =
     },
 }
 
-describe('Optional jobs fights: tanking a level 75 monster #exhaustive', function()
+describe('Optional jobs fights: tanking a level 75 monster', function()
     local player, sets
 
     before_each(function()

@@ -6,7 +6,7 @@
 --
 -- These are measurements for the balance work, with wide limits: a job that does nothing at all fails, the numbers
 -- themselves are read by a person. Helpers: modules/custom/tests/lib_optional_fight.lua.
--- Run: xi_test --file optional_jobs_fights
+-- Run: see README.md in this folder, then xi_test --file optional_jobs_fights
 -----------------------------------
 local M = require('modules/custom/tests/lib_optional_fight')
 local F = M.F
@@ -65,7 +65,7 @@ local SETS =
     },
 }
 
-describe('Optional jobs fights: damage against a level 75 monster #exhaustive', function()
+describe('Optional jobs fights: damage against a level 75 monster', function()
     local player, sets
 
     before_each(function()

@@ -4,7 +4,7 @@
 -- under Light Arts and Addendum: White. Written down: the player's HP over the fight, what the healer spent and cast.
 --
 -- Measurements for the balance work (see optional_jobs_fights.lua). Run:
--- xi_test --file optional_jobs_healer
+-- see README.md in this folder, then xi_test --file optional_jobs_healer
 -----------------------------------
 local M = require('modules/custom/tests/lib_optional_fight')
 local F = M.F
@@ -35,7 +35,7 @@ local SETS =
     },
 }
 
-describe('Optional jobs fights: healing a player under attack #exhaustive', function()
+describe('Optional jobs fights: healing a player under attack', function()
     local player, sets
 
     before_each(function()

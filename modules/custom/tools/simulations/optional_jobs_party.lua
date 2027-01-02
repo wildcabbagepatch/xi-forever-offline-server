@@ -5,7 +5,7 @@
 -- had the support's effect.
 --
 -- Measurements for the balance work (see optional_jobs_fights.lua). Run:
--- xi_test --file optional_jobs_party
+-- see README.md in this folder, then xi_test --file optional_jobs_party
 -----------------------------------
 local M = require('modules/custom/tests/lib_optional_fight')
 local F = M.F
@@ -47,7 +47,7 @@ local SETS =
     },
 }
 
-describe('Optional jobs fights: party support for a Thief #exhaustive', function()
+describe('Optional jobs fights: party support for a Thief', function()
     local player, sets
 
     before_each(function()

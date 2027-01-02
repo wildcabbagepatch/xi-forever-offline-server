@@ -7,7 +7,7 @@
 -- Written down: the damage per second of the mate and its pet. It says where the four new jobs stand among the old ones
 -- as damage dealers, and what each tier of gear is worth. It does not say how well a job heals, tanks or supports.
 -- Gear and weapons: modules/custom/tests/job_gear_sets_data.lua (modules/custom/tools/gen_job_sets.py).
--- Run: xi_test --file optional_jobs_reference   (about an hour)
+-- Run: see README.md in this folder, then xi_test --file optional_jobs_reference   (about an hour)
 -----------------------------------
 local M = require('modules/custom/tests/lib_optional_fight')
 local F = M.F
@@ -68,7 +68,7 @@ local OWN =
     },
 }
 
-describe('Optional jobs reference: every job in its own gear #exhaustive', function()
+describe('Optional jobs reference: every job in its own gear', function()
     local player, sets
 
     before_each(function()

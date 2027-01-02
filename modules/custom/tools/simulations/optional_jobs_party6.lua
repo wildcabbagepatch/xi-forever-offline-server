@@ -8,7 +8,7 @@
 --
 -- Written down: what the party did to the monster, what the tank took, how the healer's MP held, who fell. This is the
 -- question the single-role fights cannot answer: what does the job do for a party?
--- Run: xi_test --file optional_jobs_party6
+-- Run: see README.md in this folder, then xi_test --file optional_jobs_party6
 -----------------------------------
 local M = require('modules/custom/tests/lib_optional_fight')
 local F = M.F
@@ -31,7 +31,7 @@ local PARTIES =
     { 'all four: RUN SCH GEO WAR DNC', { PLD = { 'RUN', 'tank', 'WAR' }, WHM = { 'SCH', 'healer' }, BRD = { 'GEO', 'support' }, THF = { 'DNC', 'damage' } } },
 }
 
-describe('Optional jobs: a party of six #exhaustive', function()
+describe('Optional jobs: a party of six', function()
     local player, sets
 
     before_each(function()
